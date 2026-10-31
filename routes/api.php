@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\SekolahController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 // Request Registrasi dan Login
 Route::post('/registrasi', [AuthController::class, 'register']);
@@ -83,3 +84,23 @@ Route::get('/wilayah/{level}/{kode?}', function($level, $kode = null) {
 
 // API Route POST data registrasi biodata, orang tua, data periodik, nilai raport dan upload berkas
 Route::post('/pendaftaran', [RegistrasiController::class, 'store']);
+
+// Endpoint healt check server
+Route::get('/health', function() {
+    try {
+        // Memastikan database dapat diakses
+        DB::select('SELECT 1');
+
+        return response()->json([
+            'success' => true,
+            'status' => 'ok',
+            'message' => 'Server On'
+        ]);
+    } catch (\Throwable $th) {
+        return response()->json([
+            'success' => false,
+            'status' => 'server_error',
+            'message' => 'Server Off'
+        ], 503);
+    }
+});

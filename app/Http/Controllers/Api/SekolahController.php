@@ -4,23 +4,37 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 
 use App\Models\Sekolah;
 
 class SekolahController extends Controller
 {
     public function kabupaten() {
-        $data = Sekolah::query()
-            ->whereNotNull('kabupaten')
-            ->where('kabupaten', '!=', '')
-            ->distinct()
-            ->orderBy('kabupaten')
-            ->pluck('kabupaten');
+        try {
+            //code...
+            $data = Sekolah::query()
+                ->whereNotNull('kabupaten')
+                ->where('kabupaten', '!=', '')
+                ->distinct()
+                ->orderBy('kabupaten')
+                ->pluck('kabupaten');
 
-        return response()->json([
-            'success' => true,
-            'data' => $data
-        ]);
+            return response()->json([
+                'success' => true,
+                'data' => $data
+            ], 200);
+        } catch (\Exception $e) {
+            Log::error('Gagal mengambil daftar kabupaten', [
+                'error' => $e->getMessage()
+            ]);
+
+            return response()->json([
+                'success' => false,
+                'status' => 'database_error',
+                'message' => 'Database sedang tidak tersedia. Silakan coba kembali.'
+            ], 503);
+        }
     }
 
     public function sekolah(Request $request) {

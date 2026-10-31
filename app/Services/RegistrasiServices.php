@@ -83,9 +83,9 @@ class RegistrasiServices
             $pengajuan->periodik()->create([
                 "tinggi_badan" => $data['data_periodik']['tinggi_badan'],
                 "berat_badan" => $data['data_periodik']['berat_badan'],
-                "jarak_tempuh" => $data['data_periodik']['jarak_tempuh'],
-                "waktu_tempuh" => $data['data_periodik']['waktu_tempuh'],
-                "jumlah_saudara_kandung" => $data['data_periodik']['jumlah_saudara_kandung']
+                'jarak_tempuh' => $data['data_periodik']['jarak_rumah_ke_sekolah'],
+                'waktu_tempuh' => $data['data_periodik']['waktu_tempuh_ke_sekolah'],
+                'jumlah_saudara_kandung' => $data['data_periodik']['jumlah_saudara'],
             ]);
 
             // Simpan data nilai raport
