@@ -18,7 +18,6 @@ return new class extends Migration
             $table->string('status', 30)->default('PENDING_VERIFICATION');
             $table->text('catatan_penolakan')->nullable();
             $table->json('bagian_perlu_perbaikan')->nullable();
-            $table->unsignedBigInteger('verified_by')->nullable();
             $table->uuid('client_submission_id')->nullable()->unique();
             $table->foreignId('gelombang_id') ->nullable()->constrained('gelombang_pendaftaran')->restrictOnDelete();
             $table->foreignId('user_id')->nullable()->unique()->constrained('users')->nullOnDelete();
