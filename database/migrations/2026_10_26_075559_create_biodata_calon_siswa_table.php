@@ -16,7 +16,9 @@ return new class extends Migration
             $table->foreignId('pengajuan_id')->unique()->constrained('pengajuan_pendaftaran')->cascadeOnDelete();
             $table->string('nama_lengkap', 150);
             $table->string('nomor_kk', 16);
+            $table->string('nik', 16)->nullable()->unique();
             $table->char('jenis_kelamin', 1);
+            $table->string('agama', 30)->nullable();
             $table->date('tanggal_lahir');
             $table->string('tempat_lahir', 100);
             $table->string('nomor_telepon', 20)->nullable();

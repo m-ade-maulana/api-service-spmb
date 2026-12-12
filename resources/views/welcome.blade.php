@@ -131,7 +131,7 @@
 
     <h1>REST API Gateway</h1>
     <p>
-      URL ini adalah endpoint khusus layanan API dan tidak menyediakan antarmuka web publik. Gunakan HTTP client (cURL, Postman, atau SDK) untuk mengakses resource.
+      URL ini adalah endpoint khusus layanan API dan tidak menyediakan antarmuka web publik.
     </p>
 
     <div class="info-box">
@@ -144,14 +144,9 @@
         <span>application/json</span>
       </div>
       <div class="info-row">
-        <span class="label">Auth</span>
-        <span>Bearer Token</span>
+        <span class="label">Owner</span>
+        <span>SMK Nusantara 1 Kota Tangerang</span>
       </div>
-    </div>
-
-    <div class="links">
-      <a href="/docs">Dokumentasi API &rarr;</a>
-      <a href="/health">Cek Status (/health)</a>
     </div>
   </main>
 

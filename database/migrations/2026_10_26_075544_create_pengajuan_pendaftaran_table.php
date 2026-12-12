@@ -19,7 +19,12 @@ return new class extends Migration
             $table->text('catatan_penolakan')->nullable();
             $table->json('bagian_perlu_perbaikan')->nullable();
             $table->unsignedBigInteger('verified_by')->nullable();
+            $table->uuid('client_submission_id')->nullable()->unique();
+            $table->foreignId('gelombang_id') ->nullable()->constrained('gelombang_pendaftaran')->restrictOnDelete();
+            $table->foreignId('user_id')->nullable()->unique()->constrained('users')->nullOnDelete();
+            $table->foreignId('verified_by')->references('id')->on('admins')->nullOnDelete();
             $table->timestamp('verified_at')->nullable();
+            $table->timestamp('account_sent_at')->nullable();
             $table->timestamps();
         });
     }
