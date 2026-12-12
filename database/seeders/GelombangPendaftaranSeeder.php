@@ -12,7 +12,7 @@ class GelombangPendaftaranSeeder extends Seeder
     {
         $tahunAjaran = TahunAjaran::where(
             'nama_tahun_ajaran',
-            '2026/2027'
+            '2027/2028'
         )->firstOrFail();
 
         $gelombang = [
