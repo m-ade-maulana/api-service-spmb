@@ -12,43 +12,86 @@ class PengajuanPendaftaran extends Model
     protected $table = 'pengajuan_pendaftaran';
 
     protected $fillable = [
+        'user_id',
+        'gelombang_id',
         'nomor_tracking',
         'nik',
         'status',
         'catatan_penolakan',
         'bagian_perlu_perbaikan',
         'verified_by',
-        'verified_at'
+        'verified_at',
+        'client_submission_id',
     ];
 
-    protected function cast(): array {
+    protected function casts(): array {
         return [
             'bagian_perlu_perbaikan' => 'array',
-            'verified_at' => 'datetime'
+            'verified_at' => 'datetime',
+            'account_sent_at' => 'datetime',
         ];
     }
 
-    public function biodata(): HasOne {
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function gelombangPendaftaran(): BelongsTo
+    {
+        return $this->belongsTo(
+            GelombangPendaftaran::class,
+            'gelombang_id'
+        );
+    }
+
+    public function adminVerifikator(): BelongsTo
+    {
+        return $this->belongsTo(Admin::class, 'verified_by');
+    }
+
+    public function biodata(): HasOne
+    {
         return $this->hasOne(BiodataCalonSiswa::class, 'pengajuan_id');
     }
 
-    public function orangTua(): HasOne {
+    public function dataOrangTua(): HasOne
+    {
         return $this->hasOne(DataOrangTua::class, 'pengajuan_id');
     }
 
-    public function periodik(): HasOne {
+    public function dataPeriodik(): HasOne
+    {
         return $this->hasOne(DataPeriodik::class, 'pengajuan_id');
     }
 
-    public function nilaiRaport(): HasOne {
+    public function nilaiRaport(): HasOne
+    {
         return $this->hasOne(NilaiRaport::class, 'pengajuan_id');
     }
 
-    public function berkas(): HasMany {
+    public function berkasPendaftaran(): HasMany
+    {
         return $this->hasMany(BerkasPendaftaran::class, 'pengajuan_id');
     }
 
-    public function verifier(): BelongsTo {
-        return $this->belongsTo(User::class, 'verified_by');
+    public function pilihanJurusan(): HasMany
+    {
+        return $this->hasMany(PilihanJurusan::class, 'pengajuan_id');
+    }
+
+    public function riwayatStatus(): HasMany
+    {
+        return $this->hasMany(RiwayatStatusPendaftaran::class, 'pengajuan_id');
+    }
+
+    public function hasilSeleksi(): HasOne
+    {
+        return $this->hasOne(HasilSeleksi::class, 'pengajuan_id');
+    }
+
+    public function administrasi(): HasOne
+    {
+        return $this->hasOne(AdministrasiPendaftaran::class, 'pengajuan_id');
     }
 }

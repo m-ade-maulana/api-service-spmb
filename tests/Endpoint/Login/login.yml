@@ -5,18 +5,25 @@ info:
 
 http:
   method: POST
-  url: http://127.0.0.1:8000/api/login
+  url: http://localhost:8000/api/admin/login
   headers:
     - name: Accept
       value: application/json
     - name: Content-Type
       value: application/json
+    - name: Origin
+      value: http://localhost:5173
+    - name: Referer
+      value: http://localhost:5173/
+    - name: X-XSRF-TOKEN
+      value: eyJpdiI6InBsZXRxbkptektBYmt5SlgvcmJPcFE9PSIsInZhbHVlIjoidVRWUVMyNVhFcXluK1lQNTF0by8wZjlZZlVwR3VJRm9hTktSOHl2MGFYMWZCQ1IzSi9qemhYVnRVMEJyZ1J1SzkxcG1ZaldORVFBSUp1emhCM08vOTNvZ3NJY29jT0dWd2wxSVJzVHJzTXRURGhuNEsvWE5jajZRUnFJWWlhb3giLCJtYWMiOiI3NGMwNTY4Yjk3MWY2OGQ2YzRhYTEwZGNlOTk3NjBiNWY4OTI2NThhM2NjYTU3YWUyMGRjYjEyZmEwZjNlZmE3IiwidGFnIjoiIn0=
   body:
     type: json
     data: |-
       {
-        "email": "ademaulana464@gmail.com",
-        "password": "password_123"
+        "login": "admin",
+        "password": "123456789",
+        "remember": true
       }
   auth: inherit
 

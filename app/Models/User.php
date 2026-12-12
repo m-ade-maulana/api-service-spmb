@@ -15,8 +15,10 @@ class User extends Authenticatable implements MustVerifyEmail
 
     protected $fillable = [
         'name',
+        'username',
         'email',
-        'password'
+        'password',
+        'initial_password',
     ];
 
     protected $hidden = [
@@ -29,6 +31,7 @@ class User extends Authenticatable implements MustVerifyEmail
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'initial_password' => 'encrypted',
         ];
     }
 

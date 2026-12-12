@@ -34,6 +34,15 @@ class DataOrangTua extends Model
         'pendidikan_wali',
     ];
 
+    protected function casts(): array
+    {
+        return [
+            'tahun_lahir_ayah' => 'integer',
+            'tahun_lahir_ibu' => 'integer',
+            'tahun_lahir_wali' => 'integer',
+        ];
+    }
+
     public function pengajuan(): BelongsTo
     {
         return $this->belongsTo(

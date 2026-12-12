@@ -101,4 +101,30 @@ class SekolahController extends Controller
             'data' => $sekolah,
         ]);
     }
+
+    public function show($id) {
+        try {
+            $sekolah = Sekolah::select(['id', 'npsn', 'nama_sekolah', 'bentuk', 'status', 'kabupaten', 'kecamatan'])
+                ->where('id', $id)
+                ->orWhere('npsn', $id)
+                ->first();
+
+            if (!$sekolah) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Sekolah tidak ditemukan.'
+                ], 404);
+            }
+
+            return response()->json([
+                'success' => true,
+                'data' => $sekolah
+            ], 200);
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Gagal memuat detail sekolah.'
+            ], 500);
+        }
+    }
 }

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Models\PengajuanPendaftaran;
 use App\Services\RegistrasiServices;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -11,8 +12,43 @@ use Illuminate\Validation\Rule;
 
 class RegistrasiController extends Controller
 {
+    public function check_nik(Request $request) {
+        $validator = Validator::make($request->all(), [
+            'nik' => 'required|numeric|digits:16'
+        ], [
+            'nik.required' => 'Nik Wajib diisi',
+            'nik.numeric' => 'Nik harus berupa angka',
+            'nik.digits' => 'Nik harus 16 digit angka'
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+                'success' => false,
+                'message' => $validator->errors()->first('nik'),
+                'is_used' => false
+            ], 422);
+        }
+
+        $nik = $request->input('nik');
+
+        $nik_exists = PengajuanPendaftaran::where('nik', $nik)->exists();
+
+        if ($nik_exists) {
+            return response()->json([
+                'success' => true,
+                'is_used' => true,
+                'message' => 'Maaf, nomor NIK ini sudah terdaftar dalam sistem.'
+            ]);
+        } else {
+            return response()->json([
+                'success' => true,
+                'is_used' => false,
+                'message' => 'NIK tersedia.'
+            ]);
+        }
+    }
+
     public function store(Request $request, RegistrasiServices $registrasiServices): JsonResponse {
-        // dd($request->all);
         $validator = Validator::make($request->all(), [
             'client_submission_id' => [
                 'required',
@@ -21,11 +57,12 @@ class RegistrasiController extends Controller
 
             'biodata' => ['required', 'array'],
             'biodata.namaLengkap' => ['required', 'string', 'max:150'],
-            'biodata.nik' => ['required', 'digits:16'],
+            'biodata.nik' => ['required', 'digits:16', Rule::unique('pengajuan_pendaftaran', 'nik')],
             'biodata.kk' => ['required', 'digits:16'],
             'biodata.jenisKelamin' => ['required', Rule::in(['L', 'P'])],
             'biodata.tanggalLahir' => ['required', 'date'],
             'biodata.tempatLahir' => ['required', 'string', 'max:100'],
+            'biodata.agama' => ['required', 'string', 'max:50'],
             'biodata.nomorTelepon' => ['nullable', 'string', 'max:20'],
             'biodata.provinsi' => ['required', 'string', 'max:100'],
             'biodata.kabupatenKota' => ['required', 'string', 'max:100'],
@@ -86,15 +123,6 @@ class RegistrasiController extends Controller
                 'nomor_tracking' => $pengajuan->nomor_tracking,
                 'status' => $pengajuan->status,
             ],
-        ], 201);
-
-        // return response()->json([
-        //     'method' => $request->method(),
-        //     'url' => $request->fullUrl(),
-        //     'content_type' => $request->header('Content-Type'),
-        //     'is_json' => $request->isJson(),
-        //     'all_data' => $request->all(),
-        //     'raw_body' => $request->getContent(),
-        // ]);
+        ], 200);
     }
 }

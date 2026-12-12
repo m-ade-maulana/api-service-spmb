@@ -37,6 +37,7 @@ return [
     |
     */
 
+    // 'guard' => ['web', 'admin'],
     'guard' => ['web'],
 
     /*

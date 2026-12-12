@@ -35,4 +35,12 @@ return [
         ],
     ],
 
+    'whatsapp' => [
+        'url' => env('WHATSAPP_SERVICE_URL', 'http://127.0.0.1:3001'),
+        'token' => env('WHATSAPP_SERVICE_TOKEN'),
+
+        'test_mode' => env('WHATSAPP_TEST_MODE', false),
+        'test_number' => env('WHATSAPP_TEST_NUMBER'),
+    ],
+
 ];

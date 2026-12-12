@@ -12,9 +12,9 @@ class BiodataCalonSiswa extends Model
     protected $fillable = [
         'pengajuan_id',
         'nama_lengkap',
-        'nik',
         'nomor_kk',
         'jenis_kelamin',
+        'agama',
         'tanggal_lahir',
         'tempat_lahir',
         'nomor_telepon',
@@ -26,6 +26,7 @@ class BiodataCalonSiswa extends Model
         'nisn',
         'kabupaten_sekolah',
         'asal_sekolah_id',
+        'nik',
     ];
 
     protected function casts(): array

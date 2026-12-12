@@ -1,28 +1,93 @@
 <?php
 
-use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\RegistrasiController;
 use App\Http\Controllers\Api\SekolahController;
+use App\Http\Controllers\Api\AdminAuthController;
+use App\Http\Controllers\Api\ClientAuthController;
+use App\Http\Controllers\Api\DashboardController;
+use App\Http\Controllers\Api\VerifikasiController;
+use App\Http\Controllers\Api\WhatsappController;
+
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Http;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
+use Illuminate\Http\Request;
+
 // Request Registrasi dan Login
-Route::post('/registrasi', [AuthController::class, 'register']);
-Route::post('/login', [AuthController:: class, 'login']);
+// Route::post('/registrasi', [AuthController::class, 'register']);
+// Route::post('/login', [AuthController:: class, 'login']);
 
 // Get Verifikasi Email
-Route::get('/email/verify/{id}/{hash}', [AuthController::class, 'verify'])->name('verification.verify');
+// Route::get('/email/verify/{id}/{hash}', [AuthController::class, 'verify'])->name('verification.verify');
 
 // Resend Email Verification
-Route::post('/email/resend', [AuthController::class, 'resendVerification']);
+// Route::post('/email/resend', [AuthController::class, 'resendVerification']);
 
 // Request kirim email reset password
-Route::post('/request-password', [AuthController::class, 'forgotPassword']);
+// Route::post('/request-password', [AuthController::class, 'forgotPassword']);
 
 // Request buat password baru
-Route::post('/reset-password', [AuthController::class, 'resetPassword']);
+// Route::post('/reset-password', [AuthController::class, 'resetPassword']);
+
+// ==========================================
+// AUTENTIKASI ADMIN                        |
+// ==========================================
+Route::prefix('admin')->group(function () {
+    // Login admin (tidak memerlukan autentikasi)
+    Route::post('/login', [AdminAuthController::class, 'login']);
+
+    // Endpoint yang hanya bisa diakses admin yang sudah login
+    Route::middleware('auth:admin')->group(function () {
+
+        // Profil admin yang sedang login
+        Route::get('/me', [AdminAuthController::class, 'me']);
+
+        // Logout admin
+        Route::post('/logout', [AdminAuthController::class, 'logout']);
+
+        // Dashboard admin
+        Route::prefix('dashboard')->group(function () {
+            Route::get('statistik', [DashboardController::class, 'statistik']);
+            Route::get('pendaftar-terbaru', [DashboardController::class, 'pendaftarTerbaru']);
+        });
+
+        // Route untuk menu verifikasi
+        Route::prefix('verifikasi')->group(function () {
+            // Menu Pengajuan Akun
+            Route::get('/akun', [VerifikasiController::class, 'pengajuanAkun']);
+            // Verifikasi pendaftar dan berikan akun pendaftar
+            Route::patch('/{tracking}/accepted_account', [VerifikasiController::class, 'terimaPengajuan']);
+            // Kirim akun pendaftar
+            Route::post('/{tracking}/send-account',[VerifikasiController::class, 'sendAccount']);
+        });
+
+        // Whatsapp service
+        Route::prefix('whatsapp')->group(function () {
+            Route::post('/connect', [WhatsAppController::class, 'connect']);
+            Route::get('/status', [WhatsAppController::class, 'status']);
+            Route::get('/qr', [WhatsAppController::class, 'qr']);
+            Route::post('/disconnect', [WhatsAppController::class, 'disconnect']);
+            Route::get('/logs', [WhatsAppController::class, 'logs']);
+        });
+    });
+});
+
+// ==========================================
+// AUTENTIKASI Client                        |
+// ==========================================
+Route::prefix('client')->group(function () {
+    // Login tidak membutuhkan autentikasi
+    Route::post('/login', [ClientAuthController::class, 'login']);
+
+        // Route yang membutuhkan token Sanctum
+    Route::middleware('auth:sanctum')->group(function () {
+
+        // Route::get('/me', [ClientAuthController::class, 'me']);
+        // Route::post('/logout', [ClientAuthController::class, 'logout']);
+
+    });
+});
 
 // Endpoint login dan email terverifikasi
 Route::middleware(['auth:sanctum', 'verified'])->group(function () {
@@ -43,8 +108,8 @@ Route::middleware(['auth:sanctum', 'verified'])->group(function () {
 // Get data sekolah jenjang SMP & MTS
 Route::prefix('sekolah')->group(function () {
     Route::get('/kabupaten', [SekolahController::class, 'kabupaten']);
+    Route::get('/{id}', [SekolahController::class, 'show']);
     Route::get('/', [SekolahController::class, 'sekolah']);
-    // Route::get('/all', [SekolahController::class, 'getSekolah']);
 });
 
 // Wilayah API Route
@@ -81,6 +146,10 @@ Route::get('/wilayah/{level}/{kode?}', function($level, $kode = null) {
 
     return response()->json($response->json());
 });
+
+// Api cek ketersedian nik sebelum mendaftar
+Route::post('/check-nik', [RegistrasiController::class, 'check_nik']);
+Route::get('/check-pendaftaran/check-status', [VerifikasiController::class, 'checkPengajuan']);
 
 // API Route POST data registrasi biodata, orang tua, data periodik, nilai raport dan upload berkas
 Route::post('/pendaftaran', [RegistrasiController::class, 'store']);

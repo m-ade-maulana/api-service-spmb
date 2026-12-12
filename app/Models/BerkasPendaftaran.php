@@ -20,6 +20,7 @@ class BerkasPendaftaran extends Model
         'status_verifikasi',
         'catatan_verifikasi',
         'verified_at',
+        'verified_by',
     ];
 
     protected function casts(): array
@@ -40,6 +41,11 @@ class BerkasPendaftaran extends Model
 
     public function user(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'user_id');
+        return $this->belongsTo(User::class);
+    }
+
+    public function adminVerifikator(): BelongsTo
+    {
+        return $this->belongsTo(Admin::class, 'verified_by');
     }
 }
