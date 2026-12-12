@@ -17,13 +17,13 @@ class AturanSeleksiSeeder extends Seeder
     {
         $tahunAjaran = TahunAjaran::where(
             'nama_tahun_ajaran',
-            '2026/2027'
+            '2027/2028'
         )->firstOrFail(); // Ambil tahun ajaran pertama dari database
 
         AturanSeleksi::updateOrCreate(
             [
                 'tahun_ajaran_id' => $tahunAjaran->id,
-                'nama_aturan' => 'Aturan Seleksi 2026/2027'
+                'nama_aturan' => 'Aturan Seleksi 2027/2028'
             ],
             [
                 'metode_perhitungan' => 'RATA_RATA',
