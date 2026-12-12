@@ -11,11 +11,11 @@ class TahunAjaranSeeder extends Seeder
     {
         TahunAjaran::updateOrCreate(
             [
-                'nama_tahun_ajaran' => '2026/2027',
+                'nama_tahun_ajaran' => '2027/2028',
             ],
             [
-                'tahun_mulai' => 2026,
-                'tahun_selesai' => 2027,
+                'tahun_mulai' => 2027,
+                'tahun_selesai' => 2028,
                 'is_active' => true,
             ]
         );
