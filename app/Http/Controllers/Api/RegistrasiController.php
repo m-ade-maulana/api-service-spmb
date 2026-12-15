@@ -9,6 +9,8 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\DB;
 
 class RegistrasiController extends Controller
 {
@@ -49,6 +51,18 @@ class RegistrasiController extends Controller
     }
 
     public function store(Request $request, RegistrasiServices $registrasiServices): JsonResponse {
+
+        $idSekolah = $request->input('biodata.asalSekolah.id');
+
+        \Log::debug('PEMERIKSAAN ASAL SEKOLAH', [
+            'id_sekolah' => $idSekolah,
+            'tipe_id' => gettype($idSekolah),
+            'database' => DB::connection()->getDatabaseName(),
+            'sekolah_exists' => DB::table('sekolah')
+                ->where('id', $idSekolah)
+                ->exists(),
+        ]);
+
         $validator = Validator::make($request->all(), [
             'client_submission_id' => [
                 'required',

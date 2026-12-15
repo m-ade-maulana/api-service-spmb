@@ -55,10 +55,9 @@ foreach ($spreadsheet->getAllSheets() as $sheet) {
 
     for ($row = 2; $row <= $highestRow; $row++) {
 
-        $cell = $sheet->getCellByColumnAndRow(
-            $namaColumn,
-            $row
-        );
+        $columnLetter = \PhpOffice\PhpSpreadsheet\Cell\Coordinate::stringFromColumnIndex($namaColumn);
+
+        $cell = $sheet->getCell($columnLetter . $row);
 
         $nama = trim((string) $cell->getValue());
 
@@ -69,7 +68,7 @@ foreach ($spreadsheet->getAllSheets() as $sheet) {
         $totalData++;
 
         // Cari kata SMP sebagai kata utuh.
-        if (preg_match('/\bSMP\b/i', $nama, $matches, PREG_OFFSET_CAPTURE)) {
+        if (preg_match('/\bSMPN?\b/i', $nama, $matches, PREG_OFFSET_CAPTURE)) {
 
             $posisi = $matches[0][1];
 

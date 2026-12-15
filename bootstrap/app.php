@@ -15,6 +15,12 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->statefulApi();
+
+        // Pengecualian CSRF untuk endpoint publik pengecekan NIK
+        $middleware->preventRequestForgery(except: [
+            'api/check-nik',
+            'api/pendaftaran',
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         // Tangani jika user mengakses endpoint 'verified' tapi email belum terverifikasi
