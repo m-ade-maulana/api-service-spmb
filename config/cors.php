@@ -14,7 +14,7 @@ return [
     |
     */
 
-    'paths' => ['api/*', 'sekolah/*', 'sanctum/csrf-cookie'],
+    'paths' => ['api/*', 'sekolah/*', 'sanctum/csrf-cookie', 'health'],
 
     'allowed_methods' => ['*'],
 
