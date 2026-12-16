@@ -52,17 +52,6 @@ class RegistrasiController extends Controller
 
     public function store(Request $request, RegistrasiServices $registrasiServices): JsonResponse {
 
-        $idSekolah = $request->input('biodata.asalSekolah.id');
-
-        Log::debug('PEMERIKSAAN ASAL SEKOLAH', [
-            'id_sekolah' => $idSekolah,
-            'tipe_id' => gettype($idSekolah),
-            'database' => DB::connection()->getDatabaseName(),
-            'sekolah_exists' => DB::table('sekolah')
-                ->where('id', $idSekolah)
-                ->exists(),
-        ]);
-
         $validator = Validator::make($request->all(), [
             'client_submission_id' => [
                 'required',
@@ -113,6 +102,19 @@ class RegistrasiController extends Controller
         });
 
         $validated = $validator->validate();
+
+        $idSekolah = data_get($validated, 'biodata.asalSekolah.id');
+
+        if ($idSekolah !== null) {
+            Log::debug('PEMERIKSAAN ASAL SEKOLAH', [
+                'id_sekolah' => $idSekolah,
+                'tipe_id' => gettype($idSekolah),
+                'database' => DB::connection()->getDatabaseName(),
+                'sekolah_exists' => DB::table('sekolah')
+                    ->where('id', $idSekolah)
+                    ->exists(),
+            ]);
+        }
 
         // Pastikan NIK belum digunakan oleh pengajuan lain.
         // Retry dengan ID yang sama diperbolehkan.
