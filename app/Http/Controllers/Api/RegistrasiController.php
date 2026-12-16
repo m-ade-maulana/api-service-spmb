@@ -37,7 +37,7 @@ class RegistrasiController extends Controller
 
         if ($nik_exists) {
             return response()->json([
-                'success' => true,
+                'success' => false,
                 'is_used' => true,
                 'message' => 'Maaf, nomor NIK ini sudah terdaftar dalam sistem.'
             ]);
