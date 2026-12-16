@@ -54,7 +54,7 @@ class RegistrasiController extends Controller
 
         $idSekolah = $request->input('biodata.asalSekolah.id');
 
-        \Log::debug('PEMERIKSAAN ASAL SEKOLAH', [
+        Log::debug('PEMERIKSAAN ASAL SEKOLAH', [
             'id_sekolah' => $idSekolah,
             'tipe_id' => gettype($idSekolah),
             'database' => DB::connection()->getDatabaseName(),

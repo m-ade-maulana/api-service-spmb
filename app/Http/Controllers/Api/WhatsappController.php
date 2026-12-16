@@ -40,9 +40,16 @@ class WhatsappController extends Controller
         }
     }
 
-    public function status() {
+    public function status(): JsonResponse
+    {
         try {
             $response = $this->gateway()->get('/status');
+
+            Log::info('WhatsApp Gateway Status Response', [
+                'http_status' => $response->status(),
+                'response_body' => $response->body(),
+                'gateway_url' => config('services.whatsapp.url'),
+            ]);
 
             return response()->json(
                 $response->json(),
@@ -50,6 +57,10 @@ class WhatsappController extends Controller
             );
 
         } catch (ConnectionException $e) {
+            Log::error('WhatsApp Gateway tidak dapat dihubungi.', [
+                'error' => $e->getMessage(),
+            ]);
+
             return response()->json([
                 'success' => false,
                 'message' => 'WhatsApp Gateway tidak dapat dihubungi.',
