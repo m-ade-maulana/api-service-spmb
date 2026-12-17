@@ -125,7 +125,7 @@ class VerifikasiServices {
             // 1. Buat akun user
             $user = User::create([
                 'name' => $biodata->nama_lengkap,
-                // 'email' => null,
+                'email' => null,
                 'username' => $biodata->nik,
                 'password' => $password,
                 'initial_password' => $password,
