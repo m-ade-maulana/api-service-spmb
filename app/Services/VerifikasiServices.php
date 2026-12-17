@@ -149,18 +149,48 @@ class VerifikasiServices {
         });
     }
 
+
     /**
-     *
-     * @param string $tracking
-     * @return PengajuanPendaftaran|null
-     *
+     * Menolak pengajuan pada tahap verifikasi akun.
      */
-    public function tolakPengajuanAkun(string $tracking): ?PengajuanPendaftaran {
-        return PengajuanPendaftaran::updateOrCreate([
-            ['nomor_tracking', $tracking],
-            ['status', 'REJECTED']
-        ]);
+    public function tolakPengajuanAkun(string $tracking, string $catatan, int $adminId): PengajuanPendaftaran {
+        return DB::transaction(function () use ($tracking, $catatan, $adminId) {
+
+            $pengajuan = PengajuanPendaftaran::where(
+                'nomor_tracking',
+                $tracking
+            )->lockForUpdate()->firstOrFail();
+
+            // Jangan menolak pengajuan yang sudah diverifikasi atau memiliki akun.
+            if ($pengajuan->status === 'VERIFIED' || $pengajuan->user_id) {
+                throw ValidationException::withMessages([
+                    'status' => 'Pengajuan ini sudah diverifikasi dan tidak dapat ditolak pada tahap ini.',
+                ]);
+            }
+
+            // Jangan menerima catatan kosong.
+            if (trim($catatan) === '') {
+                throw ValidationException::withMessages([
+                    'catatan_penolakan' => 'Alasan penolakan wajib diisi.',
+                ]);
+            }
+
+            $pengajuan->update([
+                'status' => 'REJECTED',
+                'catatan_penolakan' => trim($catatan),
+                'bagian_perlu_perbaikan' => null,
+                'verified_by' => $adminId,
+                'verified_at' => now(),
+            ]);
+
+            return $pengajuan->fresh([
+                'user',
+                'biodata',
+                'adminVerifikator',
+            ]);
+        });
     }
+
 
 
 }

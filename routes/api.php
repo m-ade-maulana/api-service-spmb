@@ -60,6 +60,9 @@ Route::prefix('admin')->group(function () {
             Route::patch('/{tracking}/accepted_account', [VerifikasiController::class, 'terimaPengajuan']);
             // Kirim akun pendaftar
             Route::post('/{tracking}/send-account',[VerifikasiController::class, 'sendAccount']);
+            // Tolak pengajuan akun
+            Route::patch('/{tracking}/reject_account', [VerifikasiController::class, 'tolakPengajuan']);
+
         });
 
         // Whatsapp service

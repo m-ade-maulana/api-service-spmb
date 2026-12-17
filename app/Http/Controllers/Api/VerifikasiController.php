@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Http;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Validation\ValidationException;
 
 use App\Models\User;
 use App\Models\PengajuanPendaftaran;
@@ -114,7 +115,6 @@ class VerifikasiController extends Controller
             ], 500);
         }
     }
-
 
     public function sendAccount(string $tracking): JsonResponse
     {
@@ -309,6 +309,36 @@ class VerifikasiController extends Controller
                 'message' => 'Terjadi kesalahan saat mengirim informasi akun.',
             ], 500);
         }
+    }
+
+    public function tolakPengajuan(
+        Request $request,
+        string $tracking,
+        VerifikasiServices $verifikasiServices
+    ) {
+        $validated = $request->validate([
+            'catatan_penolakan' => ['required', 'string', 'min:5', 'max:1000'],
+        ]);
+
+        $adminId = auth('admin')->id();
+
+        if (!$adminId) {
+            throw ValidationException::withMessages([
+                'admin' => 'Sesi administrator tidak valid.',
+            ]);
+        }
+
+        $pengajuan = $verifikasiServices->tolakPengajuanAkun(
+            $tracking,
+            $validated['catatan_penolakan'],
+            $adminId
+        );
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Pengajuan berhasil ditolak.',
+            'data' => $pengajuan,
+        ]);
     }
 
 }
