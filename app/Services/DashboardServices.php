@@ -14,16 +14,21 @@ class DashboardServices {
         // Menggunakan clone untuk menghindari modifikasi query asli saat menghitung status yang berbeda
         return [
             'total_pendaftar' => (clone $query)->count(),
+
             'menunggu_verifikasi' => (clone $query)
                 ->where('status', 'PENDING_VERIFICATION')
                 ->count(),
 
+            'terverifikasi' => (clone $query)
+                ->where('status', ['VERIFIED', 'COMPLETED'])
+                ->count(),
+
             'diterima' => (clone $query)
-                ->where('status', 'DITERIMA')
+                ->where('status', 'ACCEPTED')
                 ->count(),
 
             'ditolak' => (clone $query)
-                ->where('status', 'DITOLAK')
+                ->where('status', 'REJECTED')
                 ->count(),
         ];
     }

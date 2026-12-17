@@ -7,6 +7,7 @@ use App\Http\Controllers\Api\ClientAuthController;
 use App\Http\Controllers\Api\DashboardController;
 use App\Http\Controllers\Api\VerifikasiController;
 use App\Http\Controllers\Api\WhatsappController;
+use App\Http\Controllers\Api\StatistikPengunjungController;
 
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Http;
@@ -175,4 +176,14 @@ Route::get('/health', function() {
             'message' => 'Server Off'
         ], 503);
     }
+});
+
+// Ambil data statistik untuk landing page
+Route::get('statistik-pendaftar', [DashboardController::class, 'statistik']);
+
+// Statistik pengunjung website
+Route::prefix('statistik-pengunjung')->group(function () {
+    Route::post('/kunjungan', [StatistikPengunjungController::class,'catatKunjungan'])->middleware('throttle:60,1');
+
+    Route::get('/', [StatistikPengunjungController::class,'statistik']);
 });
