@@ -184,6 +184,5 @@ Route::get('statistik-pendaftar', [DashboardController::class, 'statistik']);
 // Statistik pengunjung website
 Route::prefix('statistik-pengunjung')->group(function () {
     Route::post('/kunjungan', [StatistikPengunjungController::class,'catatKunjungan'])->middleware('throttle:60,1');
-
     Route::get('/', [StatistikPengunjungController::class,'statistik']);
 });

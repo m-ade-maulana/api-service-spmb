@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Services\AppServices;
+namespace App\Services;
 
 use App\Models\WebsiteVisit;
 use Illuminate\Support\Facades\DB;

@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use App\Services\AppServices\StatistikPengunjungServices;
+use App\Services\StatistikPengunjungServices;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
