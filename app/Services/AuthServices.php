@@ -22,21 +22,16 @@ class AuthServices
             throw new Exception('Username atau password salah.');
         }
 
-        // Membuat kondisi jika email belum terverifikasi maka lempar exception
-        if(!$user->hasVerifiedEmail()) {
-            // throw new Exception('Akun anda belum diverifikasi.');
-            return [
-                'status' => 'success',
-                'message' => 'Email anda belum terverifikasi silahkan masukan email anda pada menu pengaturan.',
-            ];
-        }
-
         // Simpan token
         $token = $user->createToken('auth_token')->plainTextToken;
 
         return [
             'user' => $user,
-            'token' => $token
+            'token' => $token,
+            'email_verified' => $user->hasVerifiedEmail(),
+            'email_message' => $user->hasVerifiedEmail()
+                ? null
+                : 'Email belum diverifikasi. Silakan lengkapi email melalui menu pengaturan.',
         ];
     }
 

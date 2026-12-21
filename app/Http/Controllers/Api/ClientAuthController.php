@@ -37,4 +37,24 @@ class ClientAuthController extends Controller
             ], $e->getCode()?: 401);
         }
     }
+
+    // Method logout user
+    public function logout(Request $request)
+    {
+        try {
+            // Hapus token yang sedang digunakan.
+            $request->user()->currentAccessToken()->delete();
+
+            return response()->json([
+                'status' => 'success',
+                'message' => 'Logout berhasil.',
+            ], 200);
+
+        } catch (Exception $e) {
+            return response()->json([
+                'status' => 'failed',
+                'message' => 'Gagal melakukan logout.',
+            ], 500);
+        }
+    }
 }
