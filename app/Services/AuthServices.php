@@ -24,8 +24,13 @@ class AuthServices
 
         // Membuat kondisi jika email belum terverifikasi maka lempar exception
         if(!$user->hasVerifiedEmail()) {
-            throw new Exception('Akun anda belum diverifikasi.');
+            // throw new Exception('Akun anda belum diverifikasi.');
+            return [
+                'status' => 'success',
+                'message' => 'Email anda belum terverifikasi silahkan masukan email anda pada menu pengaturan.',
+            ];
         }
+
         // Simpan token
         $token = $user->createToken('auth_token')->plainTextToken;
 
