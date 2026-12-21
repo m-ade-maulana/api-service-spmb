@@ -1,5 +1,6 @@
 <?php
 
+// Admin Controller
 use App\Http\Controllers\Api\RegistrasiController;
 use App\Http\Controllers\Api\SekolahController;
 use App\Http\Controllers\Api\AdminAuthController;
@@ -9,6 +10,9 @@ use App\Http\Controllers\Api\VerifikasiController;
 use App\Http\Controllers\Api\WhatsappController;
 use App\Http\Controllers\Api\StatistikPengunjungController;
 
+// User Controller
+use App\Http\Controllers\Api\AuthController;
+
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\DB;
@@ -17,7 +21,9 @@ use Illuminate\Http\Request;
 
 // Request Registrasi dan Login
 // Route::post('/registrasi', [AuthController::class, 'register']);
-// Route::post('/login', [AuthController:: class, 'login']);
+Route::prefix('user')->group(function () {
+    Route::post('/login', [AuthController:: class, 'login']);
+});
 
 // Get Verifikasi Email
 // Route::get('/email/verify/{id}/{hash}', [AuthController::class, 'verify'])->name('verification.verify');
