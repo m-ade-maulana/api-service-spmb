@@ -92,7 +92,8 @@ Route::prefix('client')->group(function () {
 
         // Route yang membutuhkan token Sanctum
     Route::middleware('auth:sanctum')->group(function () {
-        Route::post('/berkas', [BerkasPendaftaranController::class, 'upload']);
+        Route::get('/berkas', [BerkasPendaftaranController::class, 'index']); // Get File
+        Route::post('/berkas', [BerkasPendaftaranController::class, 'upload']); // Upload File
 
         // Route::get('/me', [ClientAuthController::class, 'me']);
         Route::post('/logout', [ClientAuthController::class, 'logout']);

@@ -15,11 +15,7 @@ class BerkasPendaftaranServices
     /**
      * Upload atau mengganti berkas pendaftaran.
      */
-    public function upload(
-        User $user,
-        string $jenisBerkas,
-        UploadedFile $file
-    ): BerkasPendaftaran {
+    public function upload( User $user, string $jenisBerkas, UploadedFile $file): BerkasPendaftaran {
 
         // 1. Cari pengajuan milik user yang sedang login.
         $pengajuan = $user->pengajuanPendaftaran;
@@ -142,5 +138,49 @@ class BerkasPendaftaranServices
 
             throw $e;
         }
+    }
+
+    public function getDaftarBerkas(User $user): array
+    {
+        $pengajuan = $user->pengajuanPendaftaran;
+
+        if (!$pengajuan) {
+            throw new Exception(
+                'Data pengajuan pendaftaran tidak ditemukan.',
+                404
+            );
+        }
+
+        $jenisBerkas = [
+            'ktp_orang_tua' => 'KTP Orang Tua/Wali',
+            'kartu_keluarga' => 'Kartu Keluarga',
+            'akta_kelahiran' => 'Akta Kelahiran',
+            'foto_diri' => 'Foto Diri',
+        ];
+
+        $berkasTersimpan = $pengajuan->berkasPendaftaran()
+            ->get()
+            ->keyBy('jenis_berkas');
+
+        $hasil = [];
+
+        foreach ($jenisBerkas as $kode => $nama) {
+            $berkas = $berkasTersimpan->get($kode);
+
+            $hasil[] = [
+                'id' => $berkas?->id,
+                'jenis_berkas' => $kode,
+                'nama_berkas' => $nama,
+                'sudah_upload' => (bool) $berkas,
+                'nama_file_asli' => $berkas?->nama_file_asli,
+                'mime_type' => $berkas?->mime_type,
+                'ukuran_file' => $berkas?->ukuran_file,
+                'status_verifikasi' => $berkas?->status_verifikasi,
+                'catatan_verifikasi' => $berkas?->catatan_verifikasi,
+                'uploaded_at' => $berkas?->created_at,
+            ];
+        }
+
+        return $hasil;
     }
 }

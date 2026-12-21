@@ -11,10 +11,33 @@ class BerkasPendaftaranController extends Controller
 {
     protected BerkasPendaftaranServices $berkasServices;
 
-    public function __construct(
-        BerkasPendaftaranServices $berkasServices
-    ) {
+    public function __construct(BerkasPendaftaranServices $berkasServices) {
         $this->berkasServices = $berkasServices;
+    }
+
+    public function index(Request $request)
+    {
+        try {
+            $berkas = $this->berkasServices->getDaftarBerkas(
+                $request->user()
+            );
+
+            return response()->json([
+                'status' => 'success',
+                'message' => 'Daftar berkas berhasil diambil.',
+                'data' => $berkas,
+            ], 200);
+
+        } catch (Exception $e) {
+            $statusCode = in_array($e->getCode(), [403, 404, 500])
+                ? $e->getCode()
+                : 500;
+
+            return response()->json([
+                'status' => 'failed',
+                'message' => $e->getMessage(),
+            ], $statusCode);
+        }
     }
 
     /**
@@ -78,4 +101,6 @@ class BerkasPendaftaranController extends Controller
             ], $statusCode);
         }
     }
+
+
 }
