@@ -246,4 +246,37 @@ class BerkasPendaftaranServices
 
         return $daftarPengajuan;
     }
+
+    public function previewBerkasAdmin(int $id)
+    {
+        $berkas = BerkasPendaftaran::find($id);
+
+        if (!$berkas) {
+            throw new Exception('Data berkas tidak ditemukan.', 404);
+        }
+
+        $path = Storage::disk('local')->path($berkas->path_file);
+
+        if (!file_exists($path)) {
+            throw new Exception('File berkas tidak ditemukan di storage.', 404);
+        }
+
+        $mimeType = $berkas->mime_type;
+
+        $allowedMimeTypes = [
+            'application/pdf',
+            'image/jpeg',
+            'image/png',
+        ];
+
+        if (!in_array($mimeType, $allowedMimeTypes, true)) {
+            throw new Exception('Format file tidak dapat ditampilkan.', 415);
+        }
+
+        return response()->file($path, [
+            'Content-Type' => $mimeType,
+            'X-Content-Type-Options' => 'nosniff',
+            'Cache-Control' => 'private, no-store, max-age=0',
+        ]);
+    }
 }

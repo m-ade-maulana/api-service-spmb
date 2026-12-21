@@ -130,4 +130,27 @@ class BerkasPendaftaranController extends Controller
             ], 500);
         }
     }
+
+    /**
+     * Preview dokumen oleh admin.
+     */
+    public function previewAdmin($id)
+    {
+        try {
+            return $this->berkasServices->previewBerkasAdmin(
+                (int) $id
+            );
+
+        } catch (Exception $e) {
+
+            $statusCode = in_array($e->getCode(), [404, 415])
+                ? $e->getCode()
+                : 500;
+
+            return response()->json([
+                'status' => 'failed',
+                'message' => $e->getMessage(),
+            ], $statusCode);
+        }
+    }
 }

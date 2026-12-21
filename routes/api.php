@@ -72,6 +72,8 @@ Route::prefix('admin')->group(function () {
             Route::patch('/{tracking}/reject_account', [VerifikasiController::class, 'tolakPengajuan']);
             // Route Verifikasi berkas disini
             Route::get('/berkas', [BerkasPendaftaranController::class, 'daftarVerifikasiAdmin']);
+            // Preview dokumen pendaftar
+            Route::get('/berkas/{id}/preview', [BerkasPendaftaranController::class, 'previewAdmin']);
         });
 
         // Whatsapp service
