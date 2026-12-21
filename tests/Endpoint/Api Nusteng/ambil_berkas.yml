@@ -5,10 +5,11 @@ info:
 
 http:
   method: GET
-  url: http://api.smknusantara1kotang.sch.id/api/admin/verifikasi/berkas
+  url: http://api.smknusantara1kotang.sch.id/api/admin/me
   auth:
-    type: bearer
-    token: 1|n5DjeGjKbY0ZN5f50QE3XUB3rJwPxKoxBLoBfQ6j3422685e
+    type: basic
+    username: ademaul
+    password: Rahasia0123!
 
 settings:
   encodeUrl: true
