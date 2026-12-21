@@ -153,4 +153,62 @@ class BerkasPendaftaranController extends Controller
             ], $statusCode);
         }
     }
+
+    public function verifikasiAdmin(Request $request, int $id)
+    {
+        $validated = $request->validate([
+            'status_verifikasi' => [
+                'required',
+                'string',
+                'in:ACCEPTED,REJECTED',
+            ],
+            'catatan_verifikasi' => [
+                'nullable',
+                'string',
+                'max:1000',
+                'required_if:status_verifikasi,REJECTED',
+            ],
+        ], [
+            'status_verifikasi.required' => 'Status verifikasi wajib dipilih.',
+            'status_verifikasi.in' => 'Status verifikasi tidak valid.',
+            'catatan_verifikasi.required_if' => 'Catatan penolakan wajib diisi.',
+            'catatan_verifikasi.max' => 'Catatan maksimal 1000 karakter.',
+        ]);
+
+        try {
+            $admin = $request->user('admin');
+
+            $berkas = $this->berkasServices->verifikasiBerkasAdmin(
+                $id,
+                $admin->id,
+                $validated['status_verifikasi'],
+                $validated['catatan_verifikasi'] ?? null
+            );
+
+            return response()->json([
+                'status' => 'success',
+                'message' => $validated['status_verifikasi'] === 'ACCEPTED'
+                    ? 'Berkas berhasil diterima.'
+                    : 'Berkas berhasil ditolak.',
+                'data' => [
+                    'id' => $berkas->id,
+                    'jenis_berkas' => $berkas->jenis_berkas,
+                    'status_verifikasi' => $berkas->status_verifikasi,
+                    'catatan_verifikasi' => $berkas->catatan_verifikasi,
+                    'verified_at' => $berkas->verified_at,
+                    'verified_by' => $berkas->verified_by,
+                ],
+            ], 200);
+
+        } catch (Exception $e) {
+            $statusCode = in_array($e->getCode(), [404, 422], true)
+                ? $e->getCode()
+                : 500;
+
+            return response()->json([
+                'status' => 'failed',
+                'message' => $e->getMessage(),
+            ], $statusCode);
+        }
+    }
 }

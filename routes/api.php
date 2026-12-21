@@ -74,6 +74,7 @@ Route::prefix('admin')->group(function () {
             Route::get('/berkas', [BerkasPendaftaranController::class, 'daftarVerifikasiAdmin']);
             // Preview dokumen pendaftar
             Route::get('/berkas/{id}/preview', [BerkasPendaftaranController::class, 'previewAdmin']);
+            Route::patch('/berkas/{id}/verifikasi', [BerkasPendaftaranController::class, 'verifikasiAdmin']);
         });
 
         // Whatsapp service

@@ -279,4 +279,53 @@ class BerkasPendaftaranServices
             'Cache-Control' => 'private, no-store, max-age=0',
         ]);
     }
+
+    public function verifikasiBerkasAdmin(
+        int $id,
+        int $adminId,
+        string $status,
+        ?string $catatan = null
+    ): BerkasPendaftaran {
+
+        if (!in_array($status, ['ACCEPTED', 'REJECTED'], true)) {
+            throw new Exception('Status verifikasi tidak valid.', 422);
+        }
+
+        if ($status === 'REJECTED' && empty(trim($catatan ?? ''))) {
+            throw new Exception('Catatan penolakan wajib diisi.', 422);
+        }
+
+        return DB::transaction(function () use (
+            $id,
+            $adminId,
+            $status,
+            $catatan
+        ) {
+            $berkas = BerkasPendaftaran::where('id', $id)
+                ->lockForUpdate()
+                ->first();
+
+            if (!$berkas) {
+                throw new Exception('Data berkas tidak ditemukan.', 404);
+            }
+
+            if ($berkas->status_verifikasi !== 'PENDING') {
+                throw new Exception(
+                    'Berkas ini sudah diverifikasi sebelumnya.',
+                    422
+                );
+            }
+
+            $berkas->update([
+                'status_verifikasi' => $status,
+                'catatan_verifikasi' => $status === 'REJECTED'
+                    ? trim($catatan)
+                    : null,
+                'verified_at' => now(),
+                'verified_by' => $adminId,
+            ]);
+
+            return $berkas->fresh();
+        });
+    }
 }
