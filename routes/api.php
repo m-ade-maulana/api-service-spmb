@@ -13,6 +13,7 @@ use App\Http\Controllers\Api\StatistikPengunjungController;
 // User Controller
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\BerkasPendaftaranController;
+use App\Http\Controllers\Api\PilihanJurusanController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\DB;
@@ -94,7 +95,9 @@ Route::prefix('client')->group(function () {
     Route::middleware('auth:sanctum')->group(function () {
         Route::get('/berkas', [BerkasPendaftaranController::class, 'index']); // Get File
         Route::post('/berkas', [BerkasPendaftaranController::class, 'upload']); // Upload File
-
+        Route::get('/jurusan', [PilihanJurusanController::class, 'index']);
+        Route::get('/pilihan-jurusan', [PilihanJurusanController::class, 'show']);
+        Route::post('/pilihan-jurusan', [PilihanJurusanController::class, 'store']);
         // Route::get('/me', [ClientAuthController::class, 'me']);
         Route::post('/logout', [ClientAuthController::class, 'logout']);
 

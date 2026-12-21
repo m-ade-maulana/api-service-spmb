@@ -11,11 +11,11 @@ http:
     data:
       - name: jenis_berkas
         type: text
-        value: ktp_orang_tua
+        value: foto_diri
       - name: file
         type: file
         value:
-          - d:\laragon\www\api-service-spmb\tests\Endpoint\Api Nusteng\gambar.7.jpg
+          - d:\laragon\www\api-service-spmb\tests\Endpoint\Api Nusteng\images.jpg
   auth:
     type: bearer
     token: 1|n5DjeGjKbY0ZN5f50QE3XUB3rJwPxKoxBLoBfQ6j3422685e
