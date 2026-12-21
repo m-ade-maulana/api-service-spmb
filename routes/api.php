@@ -12,7 +12,7 @@ use App\Http\Controllers\Api\StatistikPengunjungController;
 
 // User Controller
 use App\Http\Controllers\Api\AuthController;
-
+use App\Http\Controllers\Api\BerkasPendaftaranController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\DB;
@@ -92,9 +92,10 @@ Route::prefix('client')->group(function () {
 
         // Route yang membutuhkan token Sanctum
     Route::middleware('auth:sanctum')->group(function () {
+        Route::post('/berkas', [BerkasPendaftaranController::class, 'upload']);
 
         // Route::get('/me', [ClientAuthController::class, 'me']);
-        // Route::post('/logout', [ClientAuthController::class, 'logout']);
+        Route::post('/logout', [ClientAuthController::class, 'logout']);
 
     });
 });

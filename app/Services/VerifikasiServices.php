@@ -149,7 +149,6 @@ class VerifikasiServices {
         });
     }
 
-
     /**
      * Menolak pengajuan pada tahap verifikasi akun.
      */

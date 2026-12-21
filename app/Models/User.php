@@ -3,6 +3,8 @@
 namespace App\Models;
 
 use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
@@ -42,5 +44,13 @@ class User extends Authenticatable implements MustVerifyEmail
 
     public function sendPasswordResetNotification($token) {
         $this->notify(new \App\Notifications\ResetPasswordNotification($token));
+    }
+
+    public function pengajuanPendaftaran(): HasOne {
+        return $this->hasOne(PengajuanPendaftaran::class, 'user_id');
+    }
+
+    public function berkasPendaftaran(): HasMany {
+        return $this->hasMany(BerkasPendaftaran::class, 'user_id');
     }
 }
