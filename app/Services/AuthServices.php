@@ -15,11 +15,11 @@ class AuthServices
 {
     // Proses login
     public function login(array $credentials): array {
-        $user = User::where('email', $credentials['email'])->first();
+        $user = User::where('username', $credentials['username'])->first();
 
         // Cek user dan password
         if (!$user || !Hash::check($credentials['password'], $user->password)) {
-            throw new Exception('Email atau password salah.');
+            throw new Exception('Username atau password salah.');
         }
 
         // Membuat kondisi jika email belum terverifikasi maka lempar exception
@@ -40,7 +40,7 @@ class AuthServices
         // Membuat user baru
         $user = User::create([
             'name' => $data['name'],
-            'email' => $data['email'],
+            'username' => $data['username'],
             'password' => Hash::make($data['password'])
         ]);
 

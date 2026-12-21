@@ -22,13 +22,13 @@ class AuthController extends Controller
     public function login(Request $request) {
         // Membuat validasi
         $request->validate([
-            'email' => 'required|email',
+            'username' => 'required',
             'password' => 'required|string|min:8'
         ]);
 
         try {
             // Ambil email dan password untuk dicocokan melalui fungsi login dari Auth Services
-            $result = $this->authServices->login($request->only('email', 'password'));
+            $result = $this->authServices->login($request->only('username', 'password'));
 
             // Kirim response success
             return response()->json([
