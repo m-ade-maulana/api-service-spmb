@@ -4,6 +4,8 @@ namespace App\Services;
 
 use App\Models\BerkasPendaftaran;
 use App\Models\User;
+use App\Models\PengajuanPendaftaran;
+
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -140,8 +142,7 @@ class BerkasPendaftaranServices
         }
     }
 
-    public function getDaftarBerkas(User $user): array
-    {
+    public function getDaftarBerkas(User $user): array {
         $pengajuan = $user->pengajuanPendaftaran;
 
         if (!$pengajuan) {
@@ -182,5 +183,67 @@ class BerkasPendaftaranServices
         }
 
         return $hasil;
+    }
+
+    /**
+     * Mengambil daftar pengajuan yang memiliki berkas untuk diverifikasi admin.
+     */
+    public function getDaftarVerifikasiBerkas() {
+        $daftarPengajuan = PengajuanPendaftaran::query()
+            ->with([
+                'biodata:id,pengajuan_id,nama_lengkap,nik',
+
+                'berkasPendaftaran:id,pengajuan_id,jenis_berkas,nama_file_asli,mime_type,ukuran_file,status_verifikasi,catatan_verifikasi,created_at,verified_at',
+            ])
+            ->where('status', 'VERIFIED')
+            ->whereHas('berkasPendaftaran')
+            ->latest()
+            ->paginate(10);
+
+        // Ubah data agar response lebih sederhana untuk frontend.
+        $daftarPengajuan->getCollection()->transform(
+            function ($pengajuan) {
+
+                $berkas = $pengajuan->berkasPendaftaran;
+
+                return [
+                    'id' => $pengajuan->id,
+                    'nomor_tracking' => $pengajuan->nomor_tracking,
+                    'nik' => $pengajuan->nik,
+                    'nama_lengkap' => $pengajuan->biodata?->nama_lengkap,
+                    'status_pengajuan' => $pengajuan->status,
+
+                    'total_berkas' => $berkas->count(),
+
+                    'sudah_diverifikasi' => $berkas
+                        ->whereIn('status_verifikasi', ['ACCEPTED', 'REJECTED'])
+                        ->count(),
+
+                    'menunggu_verifikasi' => $berkas
+                        ->where('status_verifikasi', 'PENDING')
+                        ->count(),
+
+                    'ditolak' => $berkas
+                        ->where('status_verifikasi', 'REJECTED')
+                        ->count(),
+
+                    'berkas' => $berkas->map(function ($item) {
+                        return [
+                            'id' => $item->id,
+                            'jenis_berkas' => $item->jenis_berkas,
+                            'nama_file_asli' => $item->nama_file_asli,
+                            'mime_type' => $item->mime_type,
+                            'ukuran_file' => $item->ukuran_file,
+                            'status_verifikasi' => $item->status_verifikasi,
+                            'catatan_verifikasi' => $item->catatan_verifikasi,
+                            'uploaded_at' => $item->created_at,
+                            'verified_at' => $item->verified_at,
+                        ];
+                    })->values(),
+                ];
+            }
+        );
+
+        return $daftarPengajuan;
     }
 }

@@ -4,6 +4,7 @@
 use App\Http\Controllers\Api\RegistrasiController;
 use App\Http\Controllers\Api\SekolahController;
 use App\Http\Controllers\Api\AdminAuthController;
+use App\Http\Controllers\Api\BerkasPendaftaranController;
 use App\Http\Controllers\Api\ClientAuthController;
 use App\Http\Controllers\Api\DashboardController;
 use App\Http\Controllers\Api\VerifikasiController;
@@ -12,7 +13,6 @@ use App\Http\Controllers\Api\StatistikPengunjungController;
 
 // User Controller
 use App\Http\Controllers\Api\AuthController;
-use App\Http\Controllers\Api\BerkasPendaftaranController;
 use App\Http\Controllers\Api\PilihanJurusanController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Http;
@@ -56,8 +56,8 @@ Route::prefix('admin')->group(function () {
 
         // Dashboard admin
         Route::prefix('dashboard')->group(function () {
-            Route::get('statistik', [DashboardController::class, 'statistik']);
-            Route::get('pendaftar-terbaru', [DashboardController::class, 'pendaftarTerbaru']);
+            Route::get('/statistik', [DashboardController::class, 'statistik']);
+            Route::get('/pendaftar-terbaru', [DashboardController::class, 'pendaftarTerbaru']);
         });
 
         // Route untuk menu verifikasi
@@ -70,7 +70,8 @@ Route::prefix('admin')->group(function () {
             Route::post('/{tracking}/send-account',[VerifikasiController::class, 'sendAccount']);
             // Tolak pengajuan akun
             Route::patch('/{tracking}/reject_account', [VerifikasiController::class, 'tolakPengajuan']);
-
+            // Route Verifikasi berkas disini
+            Route::get('/berkas', [BerkasPendaftaranController::class, 'daftarVerifikasiAdmin']);
         });
 
         // Whatsapp service

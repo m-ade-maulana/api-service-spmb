@@ -1,0 +1,17 @@
+info:
+  name: ambil_jurusan_get
+  type: http
+
+http:
+  method: GET
+  url: http://api.smknusantara1kotang.sch.id/api/client/pilihan-jurusan
+  auth:
+    type: bearer
+    token: 1|n5DjeGjKbY0ZN5f50QE3XUB3rJwPxKoxBLoBfQ6j3422685e
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

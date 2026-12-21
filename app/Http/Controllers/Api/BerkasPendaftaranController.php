@@ -102,5 +102,32 @@ class BerkasPendaftaranController extends Controller
         }
     }
 
+    /**
+     * Daftar pengajuan untuk verifikasi berkas oleh admin.
+     */
+    public function daftarVerifikasiAdmin() {
+        try {
 
+            $data = $this->berkasServices->getDaftarVerifikasiBerkas();
+
+            return response()->json([
+                'status' => 'success',
+                'message' => 'Daftar verifikasi berkas berhasil diambil.',
+                'data' => $data->items(),
+                'pagination' => [
+                    'current_page' => $data->currentPage(),
+                    'last_page' => $data->lastPage(),
+                    'per_page' => $data->perPage(),
+                    'total' => $data->total(),
+                ],
+            ], 200);
+
+        } catch (Exception $e) {
+
+            return response()->json([
+                'status' => 'failed',
+                'message' => 'Gagal mengambil daftar verifikasi berkas.',
+            ], 500);
+        }
+    }
 }

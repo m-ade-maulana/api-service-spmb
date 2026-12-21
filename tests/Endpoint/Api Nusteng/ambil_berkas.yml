@@ -5,7 +5,7 @@ info:
 
 http:
   method: GET
-  url: http://api.smknusantara1kotang.sch.id/api/client/berkas
+  url: http://api.smknusantara1kotang.sch.id/api/admin/verifikasi/berkas
   auth:
     type: bearer
     token: 1|n5DjeGjKbY0ZN5f50QE3XUB3rJwPxKoxBLoBfQ6j3422685e
