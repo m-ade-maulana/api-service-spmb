@@ -96,6 +96,14 @@ class PilihanJurusanServices
                 ->lockForUpdate()
                 ->firstOrFail();
 
+            if ($pengajuanTerkunci->pilihanJurusan()->exists()) {
+                throw ValidationException::withMessages([
+                    'pilihan_jurusan' => [
+                        'Pilihan jurusan sudah disimpan dan tidak dapat diubah kembali.'
+                    ],
+                ]);
+            }
+
             // Hapus pilihan lama agar urutan dapat diperbarui.
             $pengajuanTerkunci->pilihanJurusan()->delete();
 

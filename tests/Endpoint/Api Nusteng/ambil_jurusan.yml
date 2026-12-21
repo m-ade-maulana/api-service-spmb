@@ -4,8 +4,15 @@ info:
   seq: 1
 
 http:
-  method: GET
-  url: http://api.smknusantara1kotang.sch.id/api/client/jurusan
+  method: POST
+  url: http://api.smknusantara1kotang.sch.id/api/client/pilihan-jurusan
+  body:
+    type: json
+    data: |-
+      {
+          "pilihan_1": 1,
+          "pilihan_2": 2
+      }
   auth:
     type: bearer
     token: 1|n5DjeGjKbY0ZN5f50QE3XUB3rJwPxKoxBLoBfQ6j3422685e
