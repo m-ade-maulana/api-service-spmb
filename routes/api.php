@@ -8,8 +8,10 @@ use App\Http\Controllers\Api\BerkasPendaftaranController;
 use App\Http\Controllers\Api\ClientAuthController;
 use App\Http\Controllers\Api\DashboardController;
 use App\Http\Controllers\Api\VerifikasiController;
+use App\Http\Controllers\Api\JadwalSeleksiController;
 use App\Http\Controllers\Api\WhatsappController;
 use App\Http\Controllers\Api\StatistikPengunjungController;
+use App\Http\Controllers\Api\HasilSeleksiController;
 
 // User Controller
 use App\Http\Controllers\Api\AuthController;
@@ -75,6 +77,21 @@ Route::prefix('admin')->group(function () {
             // Preview dokumen pendaftar
             Route::get('/berkas/{id}/preview', [BerkasPendaftaranController::class, 'previewAdmin']);
             Route::patch('/berkas/{id}/verifikasi', [BerkasPendaftaranController::class, 'verifikasiAdmin']);
+        });
+
+        // Jadwal Seleksi
+        Route::prefix('seleksi')->group(function () {
+            Route::get('/jadwal', [JadwalSeleksiController::class, 'index']);
+            Route::post('/jadwal', [JadwalSeleksiController::class, 'store']);
+            Route::patch('/jadwal/{id}/kehadiran', [JadwalSeleksiController::class, 'kehadiran']);
+            Route::patch('/jadwal/{id}/setujui-ulang', [JadwalSeleksiController::class, 'setujuiPenjadwalanUlang']);
+            Route::patch('/jadwal/{id}/ubah', [JadwalSeleksiController::class, 'update']);
+            Route::patch('/jadwal/{id}/selesai', [JadwalSeleksiController::class, 'selesai']);
+            Route::get('/peserta-belum-dijadwalkan', [JadwalSeleksiController::class, 'pesertaBelumDijadwalkan']);
+            Route::get('/hasil', [HasilSeleksiController::class, 'index']);
+            Route::get('/hasil/ {id}', [HasilSeleksiController::class, 'show']);
+            Route::patch('/hasil/{id}/tetapkan', [HasilSeleksiController::class, 'tetapkan']);
+
         });
 
         // Whatsapp service

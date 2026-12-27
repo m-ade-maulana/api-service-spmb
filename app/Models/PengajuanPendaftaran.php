@@ -94,4 +94,9 @@ class PengajuanPendaftaran extends Model
     {
         return $this->hasOne(AdministrasiPendaftaran::class, 'pengajuan_id');
     }
+
+    public function jadwalSeleksi(): HasOne
+    {
+        return $this->hasOne(JadwalSeleksi::class, 'pengajuan_id');
+    }
 }
